@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking With Cain</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --bg:#0d1117;
+      --secondary:#161b22;
+      --card:#1f2937;
+      --border:#30363d;
+      --text:#e6edf3;
+      --muted:#8b949e;
+      --green:#3fb950;
+      --blue:#58a6ff;
+      --purple:#bc8cff;
+      --orange:#ffb86b;
+      --red:#ff7b72;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Inter',sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* SCROLLBAR */
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-track{
+      background:var(--secondary);
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:var(--green);
+      border-radius:20px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:1000;
+      background:rgba(13,17,23,0.92);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-container{
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:1rem 0;
+    }
+
+    .logo{
+      font-size:1.6rem;
+      font-weight:900;
+      color:var(--green);
+      letter-spacing:2px;
+      text-transform:uppercase;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:2rem;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--muted);
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    .nav-links a:hover{
+      color:var(--green);
+    }
+
+    /* HERO */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      text-align:center;
+      padding:8rem 2rem;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      width:800px;
+      height:800px;
+      background:radial-gradient(circle,var(--green),transparent 70%);
+      opacity:0.08;
+      top:-300px;
+      right:-200px;
+    }
+
+    .hero h1{
+      font-size:6rem;
+      font-weight:900;
+      line-height:1;
+      margin-bottom:1rem;
+      background:linear-gradient(90deg,var(--green),var(--blue));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      max-width:700px;
+      color:var(--muted);
+      font-size:1.2rem;
+      line-height:1.8;
+    }
+
+    .hero-buttons{
+      margin-top:2rem;
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .btn{
+      padding:1rem 2rem;
+      border-radius:12px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      transition:0.3s;
+      font-size:1rem;
+    }
+
+    .btn-primary{
+      background:var(--green);
+      color:#000;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+      box-shadow:0 10px 30px rgba(63,185,80,0.3);
+    }
+
+    .btn-secondary{
+      background:transparent;
+      border:1px solid var(--border);
+      color:var(--text);
+    }
+
+    .btn-secondary:hover{
+      border-color:var(--green);
+      color:var(--green);
+    }
+
+    /* TERMINAL */
+
+    .terminal{
+      width:90%;
+      max-width:1200px;
+      margin:4rem auto;
+      background:var(--secondary);
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.4);
+    }
+
+    .terminal-top{
+      background:#21262d;
+      padding:1rem;
+      display:flex;
+      align-items:center;
+      gap:0.5rem;
+    }
+
+    .dot{
+      width:12px;
+      height:12px;
+      border-radius:50%;
+    }
+
+    .red{background:#ff5f56;}
+    .yellow{background:#ffbd2e;}
+    .green{background:#27c93f;}
+
+    .terminal-body{
+      padding:2rem;
+      font-family:'JetBrains Mono', monospace;
+      color:var(--green);
+      line-height:2;
+    }
+
+    /* SECTION */
+
+    section{
+      width:90%;
+      max-width:1400px;
+      margin:auto;
+      padding:6rem 0;
+    }
+
+    .section-title{
+      font-size:3rem;
+      margin-bottom:2rem;
+      font-weight:900;
+    }
+
+    .section-title span{
+      color:var(--green);
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+    }
+
+    .card{
+      background:linear-gradient(145deg,#161b22,#11161d);
+      border:1px solid var(--border);
+      border-radius:20px;
+      padding:2rem;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:"";
+      position:absolute;
+      width:200px;
+      height:200px;
+      background:radial-gradient(circle,var(--green),transparent);
+      opacity:0;
+      transition:0.4s;
+      top:-100px;
+      right:-100px;
+    }
+
+    .card:hover::before{
+      opacity:0.08;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border-color:var(--green);
+    }
+
+    .card h3{
+      margin-bottom:1rem;
+      font-size:1.5rem;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.8;
+    }
+
+    /* RECIPE LIST */
+
+    .recipe-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+      gap:2rem;
+    }
+
+    .recipe{
+      background:var(--secondary);
+      border:1px solid var(--border);
+      border-radius:18px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .recipe:hover{
+      transform:scale(1.02);
+      border-color:var(--green);
+    }
+
+    .recipe img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .recipe-content{
+      padding:2rem;
+    }
+
+    .recipe-content h3{
+      margin-bottom:1rem;
+      font-size:1.5rem;
+    }
+
+    .recipe-content p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:1rem;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:0.4rem 1rem;
+      border-radius:999px;
+      background:rgba(63,185,80,0.15);
+      color:var(--green);
+      font-size:0.8rem;
+      margin-right:0.5rem;
+      margin-top:0.5rem;
+    }
+
+    /* STATS */
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:2rem;
+      margin-top:3rem;
+    }
+
+    .stat{
+      background:var(--secondary);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:2rem;
+      text-align:center;
+    }
+
+    .stat h2{
+      font-size:3rem;
+      color:var(--green);
+      margin-bottom:1rem;
+    }
+
+    .stat p{
+      color:var(--muted);
+    }
+
+    /* GALLERY */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:1rem;
+    }
+
+    .gallery img{
+      width:100%;
+      border-radius:16px;
+      transition:0.4s;
+      border:1px solid var(--border);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+      border-color:var(--green);
+    }
+
+    /* FOOTER */
+
+    footer{
+      margin-top:6rem;
+      background:var(--secondary);
+      border-top:1px solid var(--border);
+      padding:4rem 2rem;
+      text-align:center;
+    }
+
+    footer h2{
+      color:var(--green);
+      margin-bottom:1rem;
+      font-size:2rem;
+    }
+
+    footer p{
+      color:var(--muted);
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .socials{
+      margin-top:2rem;
+      display:flex;
+      justify-content:center;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .socials a{
+      text-decoration:none;
+      color:var(--text);
+      border:1px solid var(--border);
+      padding:0.8rem 1.4rem;
+      border-radius:12px;
+      transition:0.3s;
+    }
+
+    .socials a:hover{
+      border-color:var(--green);
+      color:var(--green);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:3.5rem;
+      }
+
+      .section-title{
+        font-size:2rem;
+      }
+
+      .nav-links{
+        display:none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">CookingWithCain</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#stats">Stats</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>COOKING<br>WITH CAIN</h1>
+
+    <p>
+      A GitHub-inspired aesthetic cooking experience combining modern web design,
+      terminal-style visuals, clean code, cyberpunk food vibes, and creative recipes.
+      Built for developers who love both coding and cooking.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary">Explore Recipes</button>
+      <button class="btn btn-secondary">View Source</button>
+    </div>
+
+  </section>
+
+  <!-- TERMINAL -->
+
+  <div class="terminal">
+
+    <div class="terminal-top">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+    </div>
+
+    <div class="terminal-body">
+      <p>$ npm install cooking-with-cain</p>
+      <p>> initializing flavor engine...</p>
+      <p>> loading secret pasta algorithm...</p>
+      <p>> compiling midnight ramen module...</p>
+      <p>> success: recipes deployed</p>
+      <p>> welcome back, chef.</p>
+    </div>
+
+  </div>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">
+      About <span>Cain</span>
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Developer Chef</h3>
+        <p>
+          Cain blends programming culture with culinary creativity,
+          creating recipes inspired by late-night coding sessions,
+          open-source collaboration, and minimalist GitHub aesthetics.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Cyber Kitchen</h3>
+        <p>
+          Neon lights, dark interfaces, terminal animations, and futuristic food plating
+          all combine into a unique digital cooking atmosphere.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Open Source Recipes</h3>
+        <p>
+          Every recipe can be remixed, customized, forked, and shared.
+          The kitchen becomes a collaborative development environment.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- RECIPES -->
+
+  <section id="recipes">
+
+    <h2 class="section-title">
+      Featured <span>Recipes</span>
+    </h2>
+
+    <div class="recipe-list">
+
+      <div class="recipe">
+
+        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+        <div class="recipe-content">
+
+          <h3>Midnight Dev Pasta</h3>
+
+          <p>
+            Creamy garlic pasta designed for programmers pulling all-night coding sessions.
+            Includes parmesan, black pepper, roasted garlic, and spicy olive oil drizzle.
+          </p>
+
+          <span class="tag">#pasta</span>
+          <span class="tag">#developer</span>
+          <span class="tag">#midnight</span>
+
+        </div>
+
+      </div>
+
+      <div class="recipe">
+
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+        <div class="recipe-content">
+
+          <h3>GitHub Green Salad</h3>
+
+          <p>
+            A vibrant healthy bowl inspired by GitHub's contribution graph.
+            Packed with spinach, avocado, cucumber, herbs, and lime dressing.
+          </p>
+
+          <span class="tag">#healthy</span>
+          <span class="tag">#github</span>
+          <span class="tag">#green</span>
+
+        </div>
+
+      </div>
+
+      <div class="recipe">
+
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop" alt="Food">
+
+        <div class="recipe-content">
+
+          <h3>404 Pizza Not Found</h3>
+
+          <p>
+            Black crust charcoal pizza topped with spicy mozzarella,
+            basil leaves, and digital-style neon sauce decoration.
+          </p>
+
+          <span class="tag">#pizza</span>
+          <span class="tag">#404</span>
+          <span class="tag">#cyberpunk</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section id="stats">
+
+    <h2 class="section-title">
+      Kitchen <span>Analytics</span>
+    </h2>
+
+    <div class="stats">
+
+      <div class="stat">
+        <h2>150+</h2>
+        <p>Open Source Recipes</p>
+      </div>
+
+      <div class="stat">
+        <h2>1.2M</h2>
+        <p>Flavor Commits</p>
+      </div>
+
+      <div class="stat">
+        <h2>98%</h2>
+        <p>Chef Satisfaction</p>
+      </div>
+
+      <div class="stat">
+        <h2>24/7</h2>
+        <p>Late Night Cooking</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <h2 class="section-title">
+      Food <span>Gallery</span>
+    </h2>
+
+    <div class="gallery">
+
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?q=80&w=1200&auto=format&fit=crop">
+      <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?q=80&w=1200&auto=format&fit=crop">
+
+    </div>
+
+  </section>
+
+  <!-- EXTRA CONTENT -->
+
+  <section>
+
+    <h2 class="section-title">
+      Why This <span>Website?</span>
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Modern UI</h3>
+        <p>
+          Inspired by GitHub dark mode aesthetics with clean spacing,
+          terminal windows, glowing hover effects, gradients, and responsive layouts.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Long Portfolio Style</h3>
+        <p>
+          Designed to feel like a premium developer portfolio while still
+          functioning as a complete culinary showcase website.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Fully Responsive</h3>
+        <p>
+          Optimized for mobile phones, tablets, desktops,
+          and ultra-wide monitors with flexible grid layouts.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Animation Ready</h3>
+        <p>
+          Additional JavaScript animations, scroll effects,
+          and interactive recipe filtering can easily be added later.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer id="contact">
+
+    <h2>Cooking With Cain</h2>
+
+    <p>
+      Built with passion, caffeine, creativity, and late-night coding energy.
+      This GitHub-inspired cooking website is perfect for portfolios,
+      aesthetic showcases, or creative frontend experiments.
+    </p>
+
+    <div class="socials">
+      <a href="#">GitHub</a>
+      <a href="#">YouTube</a>
+      <a href="#">Instagram</a>
+      <a href="#">Recipes</a>
+    </div>
+
+  </footer>
+
+</body>
+</html>
